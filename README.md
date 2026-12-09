@@ -179,7 +179,7 @@ python -m tests.sim_test       # 疑似 Arduino と疑似ブラウザで、ゲ�
 
 ## 開発の進め方
 
-- 作業は Issue に分け、GitHub Projects のカンバン（Todo / In Progress / Done）で管理しています：[GitHub Projects のリンクを入れる]
+- 作業は Issue に分け、GitHub Projects のカンバン（Todo / In Progress / Done）で管理しています：[https://github.com/users/konouekenyu/projects/1]
 - 最初の Issue は `bash scripts/create_issues.sh` でまとめて作れます（gh CLI が必要）
 
 ## 生成AIの利用
