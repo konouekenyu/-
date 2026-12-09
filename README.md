@@ -176,13 +176,6 @@ python -m tests.sim_test       # 疑似 Arduino と疑似ブラウザで、ゲ�
 `data/sample_questions.json` と同じ形式の JSON を作り、`python -m server.main --data data/jaqket.json data/my_questions.json` のように並べて読み込みます。
 1問は `question`（問題文）、`answer`（正解）、`aliases`（別解）、`reading`（正解の読み）、`genre`（ジャンル）、`source`（出典）を持ちます。
 
-## 今後の課題
-
-- Arduino の実機での動作確認（配線、ジャンパー線の長さ）
-- 司会者ボタンを1回押したのに2回と判定されないようにする（連続押しの無視）
-- 入力の手間を減らすため、口頭で答えて司会者が ○× で判定する方式の追加
-- JAQKET には別解が無いため、表記の違い（「サスケ」と「SASUKE」など）が不正解になることがある
-- キーワードによるジャンル分けには間違いが混ざる
 
 ## 開発の進め方
 
