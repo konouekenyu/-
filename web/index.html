@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hayaoshi 早押しクイズ</title>
+  <link rel="stylesheet" href="style.css?v=20261208b">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Hayaoshi <span>早押しクイズ</span></div>
+    <div class="badges">
+      <label class="sound-toggle"><input type="checkbox" id="sound" checked> 効果音</label>
+      <span id="badge-server" class="badge off">サーバー</span>
+      <span id="badge-arduino" class="badge off">Arduino</span>
+    </div>
+  </header>
+
+  <!-- ===================== メイン画面 ===================== -->
+  <main id="main-view">
+    <!-- タイトル -->
+    <section id="lobby" class="view">
+      <h1>早押しクイズ</h1>
+      <p class="hint">2〜4人のプレイヤーで対戦</p>
+      <div class="card settings">
+        <div class="row" id="row-players">
+          <label>人数</label>
+          <select id="players">
+            <option value="2">2人</option><option value="3">3人</option><option value="4">4人</option>
+          </select>
+        </div>
+        <div class="row names" id="row-names">
+          <label>名前</label>
+          <div class="name-inputs">
+            <input id="name1" placeholder="プレイヤー1" maxlength="10">
+            <input id="name2" placeholder="プレイヤー2" maxlength="10">
+            <input id="name3" placeholder="プレイヤー3" maxlength="10">
+            <input id="name4" placeholder="プレイヤー4" maxlength="10">
+          </div>
+        </div>
+        <div class="row">
+          <label>ジャンル</label>
+          <select id="genre"><option value="all">すべて</option></select>
+        </div>
+        <div class="row">
+          <label>問題数</label>
+          <select id="num">
+            <option value="5">5問</option><option value="10" selected>10問</option>
+            <option value="15">15問</option><option value="20">20問</option>
+          </select>
+        </div>
+        <button id="start" class="primary big">スタート</button>
+      </div>
+      <p class="hint" id="lobby-info"></p>
+    </section>
+
+    <!-- 出題・回答 -->
+    <section id="quiz" class="view" hidden>
+      <div class="quiz-head">
+        <div id="progress" class="progress"></div>
+        <div id="scoreboard" class="scoreboard"></div>
+      </div>
+
+      <div class="card question-card">
+        <p id="question-text" class="question-text"></p>
+      </div>
+
+      <p id="status" class="status"></p>
+
+      <!-- 解答入力（人間が早押ししたとき） -->
+      <div id="answer-panel" class="card answer-panel" hidden>
+        <div class="answer-who"><span id="answer-name"></span> さんの解答</div>
+        <form id="answer-form" autocomplete="off">
+          <input id="answer-input" placeholder="答えを入力して Enter" maxlength="50">
+          <button type="submit" class="primary">送信</button>
+        </form>
+        <div class="countdown"><div id="countdown-bar"></div></div>
+      </div>
+
+      <!-- 判定結果 -->
+      <div id="result-panel" class="result-panel" hidden>
+        <div id="result-mark" class="result-mark"></div>
+        <div id="result-text" class="result-text"></div>
+        <div class="override">
+          判定を修正：
+          <button id="ov-correct">正解にする</button>
+          <button id="ov-wrong">不正解にする</button>
+        </div>
+      </div>
+
+      <div id="reveal-panel" class="reveal-panel" hidden>
+        正解：<span id="reveal-answer"></span>
+      </div>
+    </section>
+
+    <!-- 結果 -->
+    <section id="finished" class="view" hidden>
+      <h1>結果発表</h1>
+      <ol id="ranking" class="ranking"></ol>
+      <div class="card">
+        <h2 id="chart-title">各問題で押した位置</h2>
+        <div id="buzz-chart"></div>
+      </div>
+      <button id="again" class="primary big">タイトルに戻る</button>
+    </section>
+  </main>
+
+  <!-- ===================== スマホ回答パッド ===================== -->
+  <main id="pad-view" hidden>
+    <section id="pad-select" class="view">
+      <h1>回答パッド</h1>
+      <p>あなたのプレイヤー番号を選んでください</p>
+      <div id="pad-players" class="pad-players"></div>
+    </section>
+    <section id="pad-play" class="view" hidden>
+      <div class="pad-me"><span id="pad-name"></span><span id="pad-score"></span></div>
+      <p id="pad-status" class="pad-status"></p>
+      <form id="pad-form" class="pad-form" autocomplete="off" hidden>
+        <input id="pad-input" placeholder="答えを入力" maxlength="50">
+        <button type="submit" class="primary">送信</button>
+      </form>
+      <button id="pad-buzz" class="pad-buzz">早押し</button>
+      <button id="pad-change" class="link">番号を変える</button>
+    </section>
+  </main>
+
+  <!-- ===================== シミュレーター ===================== -->
+  <details id="sim" class="sim">
+    <summary>シミュレーター・司会者ボタン（画面）</summary>
+    <div class="sim-body">
+      <div>
+        <span class="sim-label">早押し（Arduinoが無いとき）</span>
+        <button data-sim="1">P1</button><button data-sim="2">P2</button>
+        <button data-sim="3">P3</button><button data-sim="4">P4</button>
+      </div>
+      <div>
+        <button id="sim-host" class="host-btn">司会者ボタン</button>
+        <button id="sim-lobby">タイトルへ</button>
+      </div>
+      <p class="hint">キーボード：1〜4 で早押し、Space で司会者ボタン（入力欄の外で）</p>
+    </div>
+  </details>
+
+  <p id="credits" class="credits"></p>
+
+  <script src="app.js?v=20261208b"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Arduino の Wi-Fi パスワード
+arduino/hayaoshi/arduino_secrets.h
+
+# JAQKET（ダウンロードして変換したデータ。scripts/convert_jaqket.py で作る）
+data/jaqket*.json
+data/raw/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

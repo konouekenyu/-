@@ -1,0 +1,7 @@
+{
+  "char_interval": 0.15,
+  "answer_time": 15,
+  "questions_per_game": 10,
+  "wrong_pause": 1.5,
+  "score": {"correct": 10, "early_bonus": 5}
+}
